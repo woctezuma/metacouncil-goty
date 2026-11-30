@@ -1,5 +1,6 @@
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import anonymize_data
 import disqualify_vote
@@ -25,6 +26,7 @@ from my_types import Ballots
 from parsing_params import YEAR_WITH_DECADE_VOTE, YEAR_WITH_NO_VR_VOTE
 
 CELESTE_APP_ID = 504230
+ECO_APP_ID = 382310
 EXPECTED_NUM_BALLOTS = 3
 EXPECTED_NUM_REVIEW_TOKEN_INDICES = 2
 HALF_LIFE_TWO_APP_ID = 220
@@ -457,9 +459,15 @@ class TestSchulzeGotyMethods(unittest.TestCase):
             release_year=ballot_year,
         )
 
-        standardized_ballots = schulze_goty.filter_out_votes_for_early_access_titles(
-            standardized_ballots,
-        )
+        with mock.patch(
+            "schulze_goty.get_early_access_status",
+            side_effect=lambda app_id: app_id == str(ECO_APP_ID),
+        ):
+            standardized_ballots = (
+                schulze_goty.filter_out_votes_for_early_access_titles(
+                    standardized_ballots,
+                )
+            )
 
         assert bool(
             standardized_ballots["dummy_voter_name"]["ballots"][1]
