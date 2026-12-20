@@ -14,7 +14,7 @@ from schulze_goty import (
 
 def apply_pipeline_for_optional_categories(
     input_filename: str,
-    release_year: str = "2020",
+    release_year: str = BALLOT_YEAR,
     *,
     try_to_break_ties: bool = True,
     use_igdb: bool = True,

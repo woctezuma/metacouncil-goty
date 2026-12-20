@@ -3,6 +3,7 @@ import time
 from pathlib import Path
 
 from anonymize_data import get_data_folder
+from constants import BALLOT_YEAR
 from igdb_databases import (
     get_igdb_file_name_suffix,
     load_igdb_local_database,
@@ -209,9 +210,7 @@ def extend_both_igdb_databases(
     return extended_igdb_match_database, extended_igdb_local_database
 
 
-def main() -> bool:
-    release_year = "2018"
-
+def main(release_year: str = BALLOT_YEAR) -> bool:
     (
         _extended_igdb_match_database,
         _extended_igdb_local_database,

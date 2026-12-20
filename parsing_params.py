@@ -1,3 +1,4 @@
+from constants import BALLOT_YEAR
 from my_types import Indices, Params
 
 YEAR_WITH_NO_VR_VOTE = 2018
@@ -132,7 +133,7 @@ def get_parsing_indices(
 
 
 if __name__ == "__main__":
-    ballot_year = "2018"
+    ballot_year = BALLOT_YEAR
 
     params = get_adjusted_parsing_params(year=ballot_year)
     print(params)

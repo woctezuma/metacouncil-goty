@@ -1,3 +1,4 @@
+from constants import BALLOT_YEAR
 from my_types import Ballots, Params
 from parsing_params import get_adjusted_parsing_params
 from parsing_utils import parse_csv
@@ -83,6 +84,6 @@ def print_reviews(
 
 
 if __name__ == "__main__":
-    ballot_year = "2019"
-    input_filename = get_ballot_file_name(ballot_year)
+    ballot_year = BALLOT_YEAR
+    input_filename = get_ballot_file_name(ballot_year, is_anonymized=True)
     ballots = load_ballots(input_filename)

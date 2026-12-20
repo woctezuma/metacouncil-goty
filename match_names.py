@@ -1,6 +1,7 @@
 import steampi.calendar
 import steampi.text_distances
 
+from constants import BALLOT_YEAR
 from disqualify_vote import is_a_noisy_vote
 from extend_steamspy import (
     get_app_name_for_problematic_app_id,
@@ -383,8 +384,8 @@ def standardize_ballots(
 if __name__ == "__main__":
     from load_ballots import get_ballot_file_name, load_ballots
 
-    ballot_year = "2018"
-    input_filename = get_ballot_file_name(ballot_year)
+    ballot_year = BALLOT_YEAR
+    input_filename = get_ballot_file_name(ballot_year, is_anonymized=True)
     use_levenshtein_distance = True
 
     ballots = load_ballots(input_filename)

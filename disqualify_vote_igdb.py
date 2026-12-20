@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from anonymize_data import get_data_folder
+from constants import BALLOT_YEAR
 from igdb_databases import get_igdb_file_name_suffix
 from my_types import HardCodedIDs
 
@@ -25,9 +26,7 @@ def load_disqualified_igdb_ids(release_year: str | None = None) -> HardCodedIDs:
     return disqualified_igdb_ids
 
 
-def main() -> bool:
-    release_year = "2018"
-
+def main(release_year: str = BALLOT_YEAR) -> bool:
     load_disqualified_igdb_ids(release_year=release_year)
 
     return True

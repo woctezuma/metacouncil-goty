@@ -1,3 +1,4 @@
+from constants import BALLOT_YEAR
 from my_types import HardCodedIDs
 from whitelist_vote_igdb import load_whitelisted_igdb_ids
 
@@ -23,8 +24,7 @@ def load_whitelisted_ids(
     return whitelisted_app_id_dict
 
 
-def main() -> bool:
-    release_year = "2018"
+def main(release_year: str = BALLOT_YEAR) -> bool:
     use_igdb = True
 
     load_whitelisted_ids(
