@@ -1,3 +1,5 @@
+import copy
+import json
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -32,6 +34,64 @@ EXPECTED_NUM_REVIEW_TOKEN_INDICES = 2
 HALF_LIFE_TWO_APP_ID = 220
 PC_PLATFORM_NO = 6
 REFERENCE_TIMESTAMP = 31532400
+
+STEAMSPY_TEST_DATABASE = json.loads(
+    Path("data/steamspy_test.json").read_text(encoding="utf-8"),
+)
+STEAM_RELEASE_YEARS = {"-1": -1, "70": 1998, "220": 2004}
+STEAM_RELEASE_DATES = {
+    "-1": None,
+    "70": "Nov 19, 1998",
+    "220": "Nov 9, 2004",
+}
+
+
+def load_steamspy_test_database() -> dict:
+    return copy.deepcopy(STEAMSPY_TEST_DATABASE)
+
+
+def get_steam_release_year(app_id: str) -> int:
+    return STEAM_RELEASE_YEARS.get(str(app_id), 2018)
+
+
+def get_steam_release_date(app_id: str) -> str | None:
+    return STEAM_RELEASE_DATES.get(str(app_id), "Jan 1, 2018")
+
+
+class UnexpectedNetworkRequestError(AssertionError):
+    pass
+
+
+def reject_network_request(*_args: object, **_kwargs: object) -> None:
+    raise UnexpectedNetworkRequestError
+
+
+EXTERNAL_SERVICE_PATCHERS = (
+    mock.patch(
+        "extend_steamspy.steamspypi.load",
+        side_effect=load_steamspy_test_database,
+    ),
+    mock.patch(
+        "steampi.calendar.get_release_year",
+        side_effect=get_steam_release_year,
+    ),
+    mock.patch(
+        "steampi.calendar.get_release_date_as_str",
+        side_effect=get_steam_release_date,
+    ),
+    mock.patch("steampi.api.load_app_details", return_value=({}, True, None)),
+    mock.patch("requests.post", side_effect=reject_network_request),
+)
+
+
+def setUpModule() -> None:
+    for patcher in EXTERNAL_SERVICE_PATCHERS:
+        patcher.start()
+
+
+def tearDownModule() -> None:
+    for patcher in reversed(EXTERNAL_SERVICE_PATCHERS):
+        patcher.stop()
 
 
 class TestParsingUtilsMethods(unittest.TestCase):
