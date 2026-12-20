@@ -24,7 +24,7 @@ import schulze_goty
 import steam_store_utils
 import whitelist_vote
 import whitelist_vote_igdb
-from my_types import Ballots
+from my_types import Ballots, Ranking
 from parsing_params import YEAR_WITH_DECADE_VOTE, YEAR_WITH_NO_VR_VOTE
 
 CELESTE_APP_ID = 504230
@@ -34,6 +34,17 @@ EXPECTED_NUM_REVIEW_TOKEN_INDICES = 2
 HALF_LIFE_TWO_APP_ID = 220
 PC_PLATFORM_NO = 6
 REFERENCE_TIMESTAMP = 31532400
+EXPECTED_2025_TOP_RANKING = [
+    ["305152"],
+    ["115289"],
+    ["185258"],
+    ["298526"],
+    ["325609"],
+    ["325594", "327405"],
+    ["149657"],
+    ["228525"],
+    ["317407"],
+]
 
 STEAMSPY_TEST_DATABASE = json.loads(
     Path("data/steamspy_test.json").read_text(encoding="utf-8"),
@@ -472,6 +483,57 @@ class TestSchulzeGotyMethods(unittest.TestCase):
             release_year=ballot_year,
             try_to_break_ties=True,
         )
+
+    @staticmethod
+    def test_apply_pipeline_for_2025() -> None:
+        captured_rankings: list[Ranking] = []
+
+        def capture_ranking(
+            ranking: Ranking,
+            *_args: object,
+            **_kwargs: object,
+        ) -> None:
+            captured_rankings.append(ranking)
+
+        with (
+            mock.patch(
+                "schulze_goty.print_schulze_ranking",
+                side_effect=capture_ranking,
+            ),
+            mock.patch(
+                "schulze_goty.print_ballot_distribution_for_top_ranked_games",
+            ),
+            mock.patch("schulze_goty.print_voter_stats"),
+            mock.patch("schulze_goty.print_reviews_for_top_ranked_games"),
+            mock.patch(
+                "igdb_match_names.save_igdb_match_database",
+                side_effect=AssertionError,
+            ),
+            mock.patch(
+                "igdb_match_names.save_igdb_local_database",
+                side_effect=AssertionError,
+            ),
+            mock.patch(
+                "extend_igdb.save_igdb_local_database",
+                side_effect=AssertionError,
+            ),
+        ):
+            result = schulze_goty.apply_pipeline(
+                "anonymized_pc_gaming_metacouncil_goty_awards_2025.csv",
+                release_year="2025",
+                try_to_break_ties=True,
+                use_igdb=True,
+                retrieve_igdb_data_from_scratch=False,
+                print_matches=False,
+                num_app_id_groups_to_display=9,
+            )
+
+        assert result
+        assert len(captured_rankings) == 1
+        normalized_ranking = [
+            sorted(app_id_group) for app_id_group in captured_rankings[0][:9]
+        ]
+        assert normalized_ranking == EXPECTED_2025_TOP_RANKING
 
     @staticmethod
     def test_filtering_out() -> None:
