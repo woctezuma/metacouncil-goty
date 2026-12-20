@@ -1,6 +1,7 @@
 import copy
 import time
 
+from constants import BALLOT_YEAR
 from disqualify_vote import is_a_noisy_vote
 from extend_igdb import extend_both_igdb_databases, extend_igdb_match_database
 from igdb_databases import (
@@ -243,7 +244,12 @@ def print_igdb_matches(
             igdb_best_matched_id = None
 
         if igdb_best_matched_id is not None:
-            igdb_data = igdb_local_database[str(igdb_best_matched_id)]
+            igdb_data = igdb_local_database.get(str(igdb_best_matched_id))
+            if igdb_data is None:
+                print(
+                    f"[X]\t{raw_name} (IGDB id {igdb_best_matched_id} missing from local database)",
+                )
+                continue
 
             release_years, _year_to_remember = get_igdb_release_years(
                 igdb_data,
@@ -581,10 +587,9 @@ def transform_structure_of_matches(
     return matches
 
 
-def main() -> bool:
+def main(ballot_year: str = BALLOT_YEAR) -> bool:
     from load_ballots import get_ballot_file_name
 
-    ballot_year = "2018"
     input_filename = get_ballot_file_name(ballot_year, is_anonymized=True)
     ballots = load_ballots(input_filename)
 

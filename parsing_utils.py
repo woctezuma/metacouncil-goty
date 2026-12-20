@@ -4,6 +4,7 @@ from anonymize_data import (
     remove_header,
     remove_spurious_linebreaks_in_reviews,
 )
+from constants import BALLOT_YEAR
 from my_types import Ballots, Indices, Params
 from parsing_params import (
     convert_params_to_indices,
@@ -145,7 +146,7 @@ def fill_in_best_optional(single_ballot: dict) -> dict[str, str | None]:
 if __name__ == "__main__":
     from load_ballots import get_ballot_file_name
 
-    ballot_year = "2018"
+    ballot_year = BALLOT_YEAR
     input_filename = get_ballot_file_name(ballot_year, is_anonymized=True)
 
     params = get_adjusted_parsing_params(year=ballot_year)

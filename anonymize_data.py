@@ -53,7 +53,7 @@ def remove_header(data: list[str], content_start_criterion: str = '"1"') -> list
 
 
 def get_review_token_indices(
-    ballot_year: str = "2018",
+    ballot_year: str = BALLOT_YEAR,
     *,
     is_anonymized: bool = False,
 ) -> list[int]:
@@ -66,7 +66,7 @@ def get_review_token_indices(
 
 
 def get_author_name_token_index(
-    ballot_year: str = "2018",
+    ballot_year: str = BALLOT_YEAR,
     *,
     is_anonymized: bool = False,
 ) -> int:

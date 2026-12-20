@@ -13,8 +13,8 @@ game, and the best VR game. Exceptionally, for 2019, there is also an award for 
 
 ## Method
 
-Ballots are cast on MetaCouncil ([2018][ballots-2018], [2019][ballots-2019], [2020][ballots-2020])
-and processed with [our implementation](https://github.com/woctezuma/steam-era-goty) of Schulze method.
+Ballots are cast on MetaCouncil (historical examples: [2018][ballots-2018], [2019][ballots-2019], [2020][ballots-2020])
+and processed with [our implementation](https://github.com/woctezuma/steam-era-goty) of the Schulze method.
 
 ## Usage
 
@@ -40,7 +40,7 @@ python optional_categories.py
 python schulze_optional.py
 ```
 
--   To generate a message to thank voters, run:
+-   To generate a message to thank voters from your local, unanonymized ballot, run:
 
 ```bash
 python generate_thanks.py
@@ -52,9 +52,26 @@ python generate_thanks.py
 python anonymize_data.py
 ```
 
+### Ballot year
+
+Current-year scripts read `BALLOT_YEAR` from `constants.py` (currently `2025`). Update that single value when starting a new ballot. Pipeline functions also accept explicit `ballot_year` or `release_year` arguments for historical datasets.
+
+The 2018 name-matching benchmark, the 2019 Game of the Decade script, and the manual IGDB lookup example intentionally retain their historical years.
+
+### Verification
+
+```bash
+python -m pip install -r requirements.txt pre-commit pytest pytest-cov types-requests
+pytest tests.py
+pre-commit run --all-files
+pre-commit run mypy --all-files --hook-stage manual
+```
+
+The tests use checked-in fixtures and mocked external APIs. They do not require IGDB credentials or a SteamSpy download.
+
 ### With SteamSpy
 
--   If needed, edit hard-coded values below, then run the three aforementioned scripts again:
+-   If needed, edit the hard-coded values below, then rerun the relevant scripts above:
     -   `extend_steamspy.py` (manual addition of a few appIDs to SteamSpy's database)
     -   `hard_coded_matches.py` (manual match of a few game names with appIDs)
     -   `disqualify_vote.py` (manual disqualification of a few appIDs)
@@ -64,11 +81,11 @@ python anonymize_data.py
 
 Let us assume the target release year is `2018` for this section, i.e. we focus on games released during the year 2018.
 
--   If needed, edit hard-coded values below, then run the three aforementioned scripts again:
-    -   `fixes_to_igdb_local_database_2018.json` (manual addition of a few appIDs to IGDB's database)
-    -   `fixes_to_igdb_match_database_2018.json` (manual match of a few game names with appIDs)
-    -   `disqualified_igdb_ids_2018.json` (manual disqualification of a few appIDs)
-    -   `whitelisted_igdb_ids_2018.json` (manual white-listing of a few appIDs)
+-   If needed, edit the hard-coded values below, then rerun the relevant scripts above:
+    -   `data/fixes_to_igdb_local_database_2018.json` (manual addition of a few appIDs to IGDB's database)
+    -   `data/fixes_to_igdb_match_database_2018.json` (manual match of a few game names with appIDs)
+    -   `data/disqualified_igdb_ids_2018.json` (manual disqualification of a few appIDs)
+    -   `data/whitelisted_igdb_ids_2018.json` (manual white-listing of a few appIDs)
 
 The fixes to the local database allow to extend the IGDB database, in case a game is missing from IGDB, e.g. Steam games in the adult section of the store.
 
@@ -93,7 +110,7 @@ Results are displayed:
     - [GotY 2020][results-2020-wiki],
     - [GotY 2024][results-2024-wiki],
     - [GotY 2025][results-2025-wiki],
--   on MetaCouncil:
+-   on MetaCouncil (historical results):
     - [GotY 2018][results-2018],
     - [GotY 2019][results-2019],
     - [GotD 201X][results-201X],

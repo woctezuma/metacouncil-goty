@@ -595,7 +595,7 @@ def print_voter_stats(
 
 def apply_pipeline(
     input_filename: str,
-    release_year: str = "2018",
+    release_year: str = BALLOT_YEAR,
     *,
     try_to_break_ties: bool = False,
     use_igdb: bool = False,

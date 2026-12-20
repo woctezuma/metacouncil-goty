@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from anonymize_data import get_data_folder
+from constants import BALLOT_YEAR
 
 
 def get_igdb_file_name_suffix(release_year: str | None = None) -> str:
@@ -70,9 +71,7 @@ def save_igdb_local_database(
         json.dump(data, f)
 
 
-def main() -> bool:
-    release_year = "2018"
-
+def main(release_year: str = BALLOT_YEAR) -> bool:
     load_igdb_match_database(release_year)
 
     load_igdb_local_database(release_year)

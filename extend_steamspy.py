@@ -3,7 +3,7 @@ import steamspypi.api
 
 from my_types import HardCodedIDs
 
-YEAR_LENGTH = len("2025")
+YEAR_LENGTH = 4
 
 
 def get_hard_coded_steamspy_database_extension() -> HardCodedIDs:
