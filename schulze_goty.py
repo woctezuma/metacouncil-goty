@@ -523,6 +523,9 @@ def print_ballot_distribution_for_given_appid(
                 if current_ballots[position] == app_id:
                     ballot_distribution[index] += 1
 
+        if ballot_distribution is None:
+            ballot_distribution = []
+
         print("\nappID:" + app_id, end="\t")
         print(
             f"counts of ballots with rank 1, 2, ..., {len(ballot_distribution)}:\t",
