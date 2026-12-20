@@ -250,11 +250,12 @@ def print_igdb_matches(
                 target_release_year=constrained_release_year,
             )
 
+            displayed_release_years: list[int] | int | None
             if len(release_years) > 1:
                 displayed_release_years = sorted(release_years)
                 print(f"[!]\tSeveral release years are found for {raw_name}.")
             elif release_years:
-                displayed_release_years = next(iter(release_years))
+                displayed_release_years = release_years[0]
             else:
                 displayed_release_years = None
 
