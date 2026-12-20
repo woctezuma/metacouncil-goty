@@ -1,0 +1,176 @@
+{
+  "70": {
+    "appid": 70,
+    "name": "Half-Life",
+    "developer": "Valve",
+    "publisher": "Valve"
+  },
+  "220": {
+    "appid": 220,
+    "name": "Half-Life 2",
+    "developer": "Valve",
+    "publisher": "Valve"
+  },
+  "287630": {
+    "appid": 287630,
+    "name": "The Council",
+    "developer": "Bigbadabeom",
+    "publisher": "Bigbadabeom"
+  },
+  "359550": {
+    "appid": 359550,
+    "name": "Tom Clancy's Rainbow Six Siege",
+    "developer": "Ubisoft Montreal",
+    "publisher": "Ubisoft"
+  },
+  "379430": {
+    "appid": 379430,
+    "name": "Kingdom Come: Deliverance",
+    "developer": "Warhorse Studios",
+    "publisher": "Warhorse Studios"
+  },
+  "382310": {
+    "appid": 382310,
+    "name": "Eco",
+    "developer": "Strange Loop Games",
+    "publisher": "Strange Loop Games"
+  },
+  "397060": {
+    "appid": 397060,
+    "name": "Faeria",
+    "developer": "Abrakam",
+    "publisher": "Abrakam"
+  },
+  "427290": {
+    "appid": 427290,
+    "name": "Vampyr",
+    "developer": "Dontnod Entertainment",
+    "publisher": "Focus Home Interactive"
+  },
+  "437630": {
+    "appid": 437630,
+    "name": "State of Mind",
+    "developer": "Daedalic Entertainment",
+    "publisher": "Daedalic Entertainment"
+  },
+  "449960": {
+    "appid": 449960,
+    "name": "Book of Demons",
+    "developer": "Thing Trunk",
+    "publisher": "Thing Trunk"
+  },
+  "457140": {
+    "appid": 457140,
+    "name": "Oxygen Not Included",
+    "developer": "Klei Entertainment",
+    "publisher": "Klei Entertainment"
+  },
+  "504230": {
+    "appid": 504230,
+    "name": "Celeste",
+    "developer": "Maddy Makes Games",
+    "publisher": "Maddy Makes Games"
+  },
+  "560130": {
+    "appid": 560130,
+    "name": "Pillars of Eternity II: Deadfire",
+    "developer": "Obsidian Entertainment",
+    "publisher": "Versus Evil"
+  },
+  "582010": {
+    "appid": 582010,
+    "name": "Monster Hunter: World",
+    "developer": "Capcom",
+    "publisher": "Capcom"
+  },
+  "583950": {
+    "appid": 583950,
+    "name": "Artifact",
+    "developer": "Valve",
+    "publisher": "Valve"
+  },
+  "588650": {
+    "appid": 588650,
+    "name": "Dead Cells",
+    "developer": "Motion Twin",
+    "publisher": "Motion Twin"
+  },
+  "590380": {
+    "appid": 590380,
+    "name": "Into the Breach",
+    "developer": "Subset Games",
+    "publisher": "Subset Games"
+  },
+  "599140": {
+    "appid": 599140,
+    "name": "Graveyard Keeper",
+    "developer": "Lazy Bear Games",
+    "publisher": "tinyBuild"
+  },
+  "620980": {
+    "appid": 620980,
+    "name": "Beat Saber",
+    "developer": "Beat Games",
+    "publisher": "Beat Games"
+  },
+  "638970": {
+    "appid": 638970,
+    "name": "Yakuza 0",
+    "developer": "Sega",
+    "publisher": "Sega"
+  },
+  "646570": {
+    "appid": 646570,
+    "name": "Slay the Spire",
+    "developer": "Mega Crit",
+    "publisher": "Mega Crit"
+  },
+  "653530": {
+    "appid": 653530,
+    "name": "Return of the Obra Dinn",
+    "developer": "Lucas Pope",
+    "publisher": "Lucas Pope"
+  },
+  "683320": {
+    "appid": 683320,
+    "name": "GRIS",
+    "developer": "Nomada Studio",
+    "publisher": "Devolver Digital"
+  },
+  "731490": {
+    "appid": 731490,
+    "name": "Crash Bandicoot N. Sane Trilogy",
+    "developer": "Vicarious Visions",
+    "publisher": "Activision"
+  },
+  "750920": {
+    "appid": 750920,
+    "name": "Shadow of the Tomb Raider",
+    "developer": "Eidos Montreal",
+    "publisher": "Square Enix"
+  },
+  "812140": {
+    "appid": 812140,
+    "name": "Assassin's Creed: Odyssey",
+    "developer": "Ubisoft Quebec",
+    "publisher": "Ubisoft"
+  },
+  "842910": {
+    "appid": 842910,
+    "name": "The MISSING: J.J. Macfield and the Island of Memories",
+    "developer": "White Paper Games",
+    "publisher": "White Paper Games"
+  },
+  "863550": {
+    "appid": 863550,
+    "name": "HITMAN 2",
+    "developer": "IO Interactive",
+    "publisher": "Warner Bros. Interactive Entertainment"
+  },
+  "973760": {
+    "appid": 973760,
+    "name": "Thronebreaker: The Witcher Tales",
+    "developer": "CD Projekt Red",
+    "publisher": "CD Projekt Red"
+  }
+}
